@@ -69,6 +69,10 @@ the admin bypass on both rulesets can only be checked from Rob's account.
   PR. The Dockerfile and Makefile pins must agree (`scripts/check-pins.sh`),
   and that check runs only in `release.yml`, so a split bump would pass PR CI
   and break the next release.
+- A regex manager for the Makefile's `BUILDKIT_IMAGE`, in its own PR. Only
+  `release.yml` uses that buildkit (`make image`, `make push`), so PR CI does
+  not exercise a bump: before approving one, run `make image` with it on a
+  fresh builder (`make builder` reuses an existing one, whatever its version).
 - `ghcr.io/thefutoneng/bitcoin` is disabled. A node bump is manual: it touches
   the Makefile, `docker-compose.yml`, `integration_test.go` and the CI matrix,
   and should be checked by diffing `/metrics` against the old and new node.
