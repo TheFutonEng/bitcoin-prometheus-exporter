@@ -8,7 +8,7 @@ It talks to any Bitcoin Core node reachable over RPC, local or remote, pruned or
 archival, with or without a wallet. Missing or version-specific RPC fields are
 omitted rather than reported as zero, so a metric that is present is a metric the
 node actually answered. Development and CI verify it against
-`ghcr.io/thefutoneng/bitcoin:32.1-1`.
+`ghcr.io/thefutoneng/bitcoin:32.2-1`.
 
 ```
 ┌──────────┐   JSON-RPC    ┌──────────┐   /metrics   ┌────────────┐
@@ -576,7 +576,7 @@ make metrics     EXPORTER_URL=http://192.168.1.6:19332
 make check-stack PROMETHEUS_URL=http://192.168.1.6:19090
 ```
 
-The integration tests start `ghcr.io/thefutoneng/bitcoin:32.1-1` in regtest,
+The integration tests start `ghcr.io/thefutoneng/bitcoin:32.2-1` in regtest,
 mine blocks, spend, peer two nodes together, and assert on the gathered metrics
 through a `prometheus.NewPedanticRegistry` — the same strictness the binary
 applies at runtime. Point them at another release to check compatibility:
