@@ -58,6 +58,8 @@ the admin bypass on both rulesets can only be checked from Rob's account.
   `fullrbf` from `getmempoolinfo`, so `bitcoin_mempool_full_rbf` is absent
   against it (missing fields are omitted by design); that was the only
   `/metrics` difference (all collectors) between 31.3-2 and 32.1-1.
+- Node image `32.2-1` (2026-12-30): the pins moved from 32.1-1. `/metrics` (all
+  collectors) differs only in the version labels of `bitcoin_version_info`.
 - #7: Renovate is on. See below.
 
 ## Renovate
